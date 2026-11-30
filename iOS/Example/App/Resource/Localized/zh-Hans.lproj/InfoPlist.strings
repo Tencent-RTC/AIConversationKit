@@ -1,9 +1,0 @@
-//
-//  InfoPlist.strings
-//  AIConversationKit
-//
-//  Created by WesleyLei on 2023/11/20.
-//  Copyright © 2023 Tencent. All rights reserved.
-//
-CFBundleDisplayName = "AIConversationKit";
-UILaunchStoryboardName = "LaunchScreen";
