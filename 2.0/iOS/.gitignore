@@ -1,0 +1,16 @@
+# .xcodeproj 必须提交：客户执行 pod install 时 CocoaPods 需要一个已有工程来集成。
+# .xcworkspace 和 Pods/ 由 pod install 生成，不提交。
+*.xcworkspace
+Pods/
+
+# 用户状态与构建产物
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# OS
+.DS_Store

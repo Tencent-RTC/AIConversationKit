@@ -1,0 +1,40 @@
+# XcodeGen 工程描述，执行 `xcodegen generate` 生成 AIConversationDemo.xcodeproj，
+# 再执行 `pod install` 并打开 AIConversationDemo.xcworkspace。
+name: AIConversationDemo
+
+options:
+  bundleIdPrefix: com.tencent.trtc
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hans
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+
+targets:
+  AIConversationDemo:
+    type: application
+    platform: iOS
+    sources:
+      # AI 对话 SDK 封装层（对应 Android 的 aiconversation 模块）
+      - path: AIConversation
+      # Demo App（对应 Android 的 app 模块）
+      - path: App
+        excludes:
+          - "Info.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tencent.trtc.aiconversation.app
+        PRODUCT_NAME: AIConversationDemo
+        INFOPLIST_FILE: App/Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_BITCODE: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        CODE_SIGN_STYLE: Automatic
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-ObjC"

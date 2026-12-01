@@ -1,0 +1,18 @@
+PODS:
+  - TXLiteAVSDK_Professional (13.6.0):
+    - TXLiteAVSDK_Professional/Professional (= 13.6.0)
+  - TXLiteAVSDK_Professional/Professional (13.6.0)
+
+DEPENDENCIES:
+  - TXLiteAVSDK_Professional (from `libs/TXLiteAVSDK_Professional`)
+
+EXTERNAL SOURCES:
+  TXLiteAVSDK_Professional:
+    :path: libs/TXLiteAVSDK_Professional
+
+SPEC CHECKSUMS:
+  TXLiteAVSDK_Professional: 00f60d28ab25d7603b5ff2d536411a75e039b5d5
+
+PODFILE CHECKSUM: 63b2cf73a3c02d89865f40d457eaa6a7b7c5ec4b
+
+COCOAPODS: 1.16.2

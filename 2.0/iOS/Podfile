@@ -1,0 +1,9 @@
+platform :ios, '15.0'
+use_frameworks!
+
+target 'AIConversationDemo' do
+  # 与 Android 端（LiteAVSDK_Professional 13.6）保持同一主版本。
+  # AI 对话、声纹降噪等实验性接口依赖较新的 SDK，版本过低时 connect 会返回 2002。
+  # 使用 iOS/libs/TXLiteAVSDK_Professional 下的本地 SDK（13.6 动态库）。
+  pod 'TXLiteAVSDK_Professional', :path => 'libs/TXLiteAVSDK_Professional'
+end
