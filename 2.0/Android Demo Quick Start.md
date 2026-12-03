@@ -78,7 +78,7 @@ cd AIConversationKit/2.0/Android
    |`LLM_API_KEY`|LLM 服务商的 API Key|
    |`LLM_MODEL`|实际使用的模型名称|
 
-   其余字段（`CLOUD_REGION`、场景提示词、TTS 音色等）保持默认即可。
+   其余字段（`CLOUD_REGION`、场景提示词、TTS 音色等）保持默认即可；如果没有LLM，建议使用[腾讯云TokenHub](https://cloud.tencent.com/act/pro/tokenplan)提供的LLM。
 
    > **警告：**
    > 

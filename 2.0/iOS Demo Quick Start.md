@@ -78,6 +78,7 @@ cd AIConversationKit/2.0/iOS
    |`LLM_API_KEY`|LLM 服务商的 API Key|
    |`LLM_MODEL`|实际使用的模型名称|
 
+   其余字段（`CLOUD_REGION`、场景提示词、TTS 音色等）保持默认即可；如果没有LLM，建议使用[腾讯云TokenHub](https://cloud.tencent.com/act/pro/tokenplan)提供的LLM。
    > **警告：**
    > 
    > **安全提醒**：`sdkAppKey` 和 `cloudSecretKey` 写在客户端会被打进 App 包，容易被逆向获取。仓库里这些字段是**空的**，仅本地调试时填写。正式环境必须把 UserSig 计算和云 API 调用放到业务服务端，参考 [UserSig 生成与校验](https://cloud.tencent.com/document/product/647/17275)。
