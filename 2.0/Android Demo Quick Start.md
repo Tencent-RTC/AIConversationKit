@@ -27,7 +27,7 @@
 ## 下载 Demo
 
 【ZIP 下载】
-1. 下载 Demo 的 [ZIP 包](https://codeload.github.com/Tencent-RTC/AIConversationKit/zip/refs/heads/main)。
+1. 下载 Demo 的 [ZIP 包](https://liteav.sdk.qcloud.com/customer/AIConversation/latest/TRTC_AIConversation_latest.zip)。
 
 2. 解压到一个**不含中文和空格**的路径，例如：
 
@@ -65,7 +65,7 @@ cd AIConversationKit/2.0/Android
    app/src/main/java/com/tencent/trtc/aiconversation/app/config/AppConfig.java
    ```
 
-   用文本编辑器打开，填写以下 7 项：
+   用文本编辑器打开，填写以下 8 项：
 
    |字段|获取位置|
    |---------|---------|
@@ -73,11 +73,12 @@ cd AIConversationKit/2.0/Android
    |`SDK_APP_KEY`|同一页面的"密钥"字段，用于本地计算 UserSig|
    |`CLOUD_SECRET_ID`|[腾讯云 CAM 控制台](https://console.cloud.tencent.com/cam/capi) → API 密钥|
    |`CLOUD_SECRET_KEY`|同上|
+   |`LLM_TYPE`|LLM 接入类型：openai（默认）/ hunyuan / deepseek / custom|
    |`LLM_API_URL`|LLM 服务商提供的 chat/completions 完整地址|
    |`LLM_API_KEY`|LLM 服务商的 API Key|
    |`LLM_MODEL`|实际使用的模型名称|
 
-   其余字段（`CLOUD_REGION`、`LLM_TYPE`、场景提示词、TTS 音色等）保持默认即可。
+   其余字段（`CLOUD_REGION`、场景提示词、TTS 音色等）保持默认即可。
 
    > **警告：**
    > 
