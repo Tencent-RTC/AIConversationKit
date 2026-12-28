@@ -1,10 +1,10 @@
 # AIConversationKit
 
-基于腾讯云 [TRTC](https://cloud.tencent.com/product/trtc) 的 AI 实时语音对话 Demo，提供 **iOS / Android 双端完整源码**：三大对话场景、实时字幕、语音打断、摄像头视觉理解，以及从云 API 创建 AI 对话任务到 TRTC 进房通话的完整调用链。
+基于腾讯云 [TRTC](https://cloud.tencent.com/product/trtc) 的 AI 实时语音对话 Demo，提供 **iOS / Android / Web 三端完整源码**：三大对话场景、实时字幕、语音打断、摄像头视觉理解，以及从云 API 创建 AI 对话任务到 TRTC 进房通话的完整调用链。
 
-> AIConversationKit provides iOS & Android sample apps for building real-time, AI-powered voice conversations on top of Tencent RTC.
+> AIConversationKit provides iOS, Android & Web sample apps for building real-time, AI-powered voice conversations on top of Tencent RTC.
 
-**请直接使用 `2.0/` 目录**：`2.0/Android` 与 `2.0/iOS` 是可编译运行的完整场景 Demo。`1.0/` 为旧版 UI 组件库，仅作存档参考，见文末[历史版本](#历史版本10)。
+**请直接使用 `2.0/` 目录**：`2.0/Android`、`2.0/iOS` 与 `2.0/Web` 是可运行的完整场景 Demo。`1.0/` 为旧版 UI 组件库，仅作存档参考，见文末[历史版本](#历史版本10)。
 
 ## 效果预览
 
@@ -27,18 +27,18 @@
 - **视觉理解**：摄像头预览、前后置切换、画面截图上行（`sendImage`）
 - **音频能力**：麦克风开关、AI 回声消除、声纹降噪、音量 / 能量球动画
 - **可配置**：LLM 服务商 / 模型 / 提示词、STT 参数、TTS 音色、空闲超时，三套场景提示词各自独立
-- **双端一致**：Android（Jetpack Compose）与 iOS（SwiftUI）的场景划分、配置字段、SDK 封装层 API 一一对应
+- **三端一致**：Android、iOS 与 Web 的场景划分和配置字段基本对应
 
 ## 快速开始
 
 ### 环境准备
 
-| 项目 | Android | iOS |
-| --- | --- | --- |
-| 开发环境 | Android Studio 2024.1+ | macOS + Xcode 15+ |
-| 工具链 | JDK **17**、Gradle 8.9（自带 wrapper） | CocoaPods 1.16.2+ |
-| SDK | Android SDK Platform 34、minSdk 24 | iOS 15.0+ |
-| 设备 | Android 7.0 (API 24+) **真机** | iOS 15.0+ **真机** |
+| 项目 | Android | iOS | Web |
+| --- | --- | --- | --- |
+| 开发环境 | Android Studio 2024.1+ | macOS + Xcode 15+ | Chrome / Edge |
+| 工具链 | JDK **17**、Gradle 8.9（自带 wrapper） | CocoaPods 1.16.2+ | Node.js 20+、npm |
+| SDK | Android SDK Platform 34、minSdk 24 | iOS 15.0+ | `trtc-sdk-v5` 5.22.0+ |
+| 设备 | Android 7.0 (API 24+) **真机** | iOS 15.0+ **真机** | 电脑 |
 
 > 模拟器无法真实验证麦克风与摄像头，请使用真机。工程请解压 / 克隆到**不含中文和空格**的路径。
 
@@ -59,8 +59,9 @@ git clone https://github.com/Tencent-RTC/AIConversationKit.git
    | --- | --- |
    | Android | `2.0/Android/app/src/main/java/com/tencent/trtc/aiconversation/app/config/AppConfig.java` |
    | iOS | `2.0/iOS/App/Config/AppConfig.swift` |
+   | Web | `2.0/Web/config.json`（复制自 `config.example.json`） |
 
-   | 字段（Android / iOS） | 说明 |
+   | 字段（Android、Web / iOS） | 说明 |
    | --- | --- |
    | `SDK_APP_ID` / `sdkAppId` | [TRTC 控制台](https://console.cloud.tencent.com/trtc/app) → 应用管理，创建应用后获得 |
    | `SDK_APP_KEY` / `sdkAppKey` | 同页面「密钥」，用于本地计算 UserSig |
@@ -95,12 +96,23 @@ open AIConversationDemo.xcworkspace
 
 在 Xcode 中选中 `AIConversationDemo` target，于 `Signing & Capabilities` 登录 Apple ID 并选择自己的 Team，连接真机后按 `Cmd + R`。**务必打开 `.xcworkspace` 而非 `.xcodeproj`**，否则找不到本地 TRTC SDK。
 
+**Web**：
+
+```bash
+cd 2.0/Web
+npm ci
+npm start
+```
+
+浏览器打开 <http://127.0.0.1:3180/>。
+
 首次进入通话页需允许麦克风权限；使用 AI 助手视觉理解时还需允许相机权限。
 
 更详细的步骤与排错见：
 
 - [Android Demo Quick Start](./2.0/Android%20Demo%20Quick%20Start.md)
 - [iOS Demo Quick Start](./2.0/iOS%20Demo%20Quick%20Start.md)
+- [Web Demo Quick Start](./2.0/Web%20Demo%20Quick%20Start.md)
 
 ## 目录结构
 
@@ -117,8 +129,10 @@ AIConversationKit/
 │   │   ├── AIConversationDemo.xcodeproj/
 │   │   ├── libs/                     # TXLiteAVSDK_Professional 本地 pod
 │   │   └── Podfile / Podfile.lock / project.yml
+│   ├── Web/                          # Web Demo（Node.js + 原生 HTML / JavaScript）
 │   ├── Android Demo Quick Start.md
-│   └── iOS Demo Quick Start.md
+│   ├── iOS Demo Quick Start.md
+│   └── Web Demo Quick Start.md
 ├── 1.0/                              # 旧版 UI 组件库（存档，不再维护）
 ├── LICENSE
 └── README.md
@@ -139,7 +153,7 @@ AIConversationKit/
 | Android Gradle Sync 失败 | 确认 `JAVA_HOME` 指向 JDK 17，且 `libs/` 下 `.aar` 存在、`settings.gradle.kts` 的 `flatDir` 未被改动 |
 | 多人串房 | Demo 用设备标识拼接房间号，同型号设备可能冲突，修改 `DEFAULT_ROOM_ID` / `DEFAULT_USER_ID`（iOS 为 `defaultRoomId` / `defaultUserId`） |
 
-完整排错清单见两份 Quick Start 文档。
+完整排错清单见三份 Quick Start 文档。
 
 ## 相关文档
 
