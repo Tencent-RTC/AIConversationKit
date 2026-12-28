@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>AI voice conversation · Tencent RTC</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./i18n.js" defer></script>
+  <script src="/sdk/trtc.js" defer></script>
+  <script src="/sdk/ai-conversation.umd.js" defer></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6a8 8 0 0 0-9-2v14a8 8 0 0 1 9 2 8 8 0 0 1 9-2V4a8 8 0 0 0-9 2v14"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-4v12l-6-4"/></symbol>
+    <symbol id="cc" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 10a2.3 2.3 0 1 0 0 4m7-4a2.3 2.3 0 1 0 0 4"/></symbol>
+    <symbol id="hang" viewBox="0 0 24 24"><path d="M3 15v-2a3 3 0 0 1 1.6-2.6 16 16 0 0 1 14.8 0A3 3 0 0 1 21 13v2H16v-3a10 10 0 0 0-8 0v3z"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  </svg>
+  <main>
+    <header class="page-header">
+      <h1 data-i18n="aiDemo.title">AI voice conversation</h1>
+      <div class="guide">
+        <span data-i18n="aiDemo.sdkGuide">SDK integration guide</span> ·
+        <a href="https://web.sdk.qcloud.com/trtc/webrtc/doc/en/tutorial-51-advanced-ai-conversation.html" target="_blank" rel="noopener noreferrer" data-i18n="aiDemo.sdkGuideLink" data-i18n-href="aiDemo.sdkGuideUrl">Enable AI Conversation 2.0 Plugin</a>
+      </div>
+      <button id="change-language" class="button secondary" type="button">中文</button>
+    </header>
+    <div class="feature-container">
+      <div class="page-intro">
+        <p data-i18n="aiDemo.intro">Explore the full flow from joining a TRTC room to talking to an AI assistant.</p>
+        <button id="preview-mode" class="button secondary" type="button" data-i18n="aiDemo.tryPreview">Try interaction preview</button>
+      </div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div class="card">
+        <div class="card-heading"><svg class="icon" aria-hidden="true"><use href="#code"/></svg><h2 data-i18n="aiDemo.configuration">API configuration</h2></div>
+        <div class="card-content">
+          <div class="group-title"><h3 data-i18n="aiDemo.localConfig">Local Node configuration</h3><span id="credential-status" class="pill"></span></div>
+          <p class="hint" data-i18n="aiDemo.localConfigHelp">Copy config.example.json to config.json and fill it locally. The browser never receives the keys.</p>
+          <div class="resource-links">
+            <a class="more-options" href="./README.md" target="_blank" rel="noopener noreferrer" data-i18n="aiDemo.setupGuide">Setup guide</a>
+            <a class="more-options" href="https://cloud.tencent.cn/document/product/647/140624" target="_blank" rel="noopener noreferrer" data-i18n="aiDemo.docs">API docs</a>
+          </div>
+          <dl class="config-summary">
+            <div><dt>SdkAppId</dt><dd id="config-app-id">—</dd></div>
+            <div><dt data-i18n="aiDemo.region">Region</dt><dd id="config-region">—</dd></div>
+          </dl>
+          <ul id="config-issues" class="config-issues" aria-live="polite" hidden></ul>
+          <fieldset id="conversation-settings" class="form-group">
+            <legend data-i18n="aiDemo.mode">Conversation scenario</legend>
+            <div class="mode-switch">
+              <label><input type="radio" name="mode" value="Cascade" checked /><span data-i18n="aiDemo.cascade">AI assistant · Cascade</span></label>
+              <label><input type="radio" name="mode" value="S2S" /><span data-i18n="aiDemo.s2s">AI companion · S2S</span></label>
+            </div>
+            <p class="hint" id="cascade-settings" data-i18n="aiDemo.cascadeHelp">Uses TRTC speech recognition and synthesis. Configure the language model in the local file. The camera is optional.</p>
+            <p class="hint" id="s2s-settings" hidden data-i18n="aiDemo.s2sHelp">Uses Tencent Hunyuan. TRTC application access is required; no extra model key is needed. Vision is unavailable in this mode.</p>
+            <a class="more-options" id="mode-docs" href="https://cloud.tencent.com/document/product/647/140390" target="_blank" rel="noopener noreferrer" data-i18n="aiDemo.moreOptions">Read the integration guide</a>
+          </fieldset>
+        </div>
+      </div>
+      <div class="card request-card">
+        <div class="card-heading"><h2 data-i18n="aiDemo.jsonPreview">Request JSON preview</h2><button id="copy-request" class="quiet" type="button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span data-i18n="aiDemo.copy">Copy</span></button></div>
+        <div class="request-toolbar" aria-label="REST API">
+          <button id="create-tab" class="request-tab" type="button" aria-pressed="true">CreateVoiceConversation</button>
+          <button id="delete-tab" class="request-tab" type="button" aria-pressed="false">DeleteVoiceConversation</button>
+        </div>
+        <div id="delete-field" class="task-field" hidden>
+          <label for="delete-id">TaskId</label><input id="delete-id" aria-describedby="delete-error" required />
+          <small id="delete-error" class="field-error" aria-live="polite" hidden></small>
+        </div>
+        <pre id="request-json" tabindex="0"></pre>
+        <div class="card-footer"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg><span data-i18n="aiDemo.redacted">Credentials are masked in the preview.</span></div>
+      </div>
+    </div>
+    <div class="flow-container">
+      <div class="card flow-card">
+        <div class="card-heading"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><h2 data-i18n="aiDemo.steps">Integration steps</h2><span id="step-count" class="pill"></span></div>
+        <ol class="steps">
+          <li class="step" data-step="1"><span class="step-number" aria-hidden="true">1</span><div><div class="step-heading"><h3 data-i18n="aiDemo.join">Join a TRTC room</h3><span class="step-state"></span></div><p data-i18n="aiDemo.joinHelp">Register the plugin and event listener, then join with the room and client credentials.</p><div class="signature">TRTC.create() · enterRoom()</div><button class="btn step-action" id="enter" type="button" data-i18n="aiDemo.joinButton">Enter room</button><p id="enter-notice" class="notice step-notice" role="status" hidden></p></div></li>
+          <li class="step" data-step="2"><span class="step-number" aria-hidden="true">2</span><div><div class="step-heading"><h3 data-i18n="aiDemo.audio">Enable microphone and denoising</h3><span class="step-state"></span></div><p data-i18n="aiDemo.audioHelp">Publish the microphone and try AI denoising (mode: 1). If unavailable, the original audio continues to work.</p><div class="signature">startLocalAudio() · AIDenoiser</div><button class="btn step-action" id="audio" type="button" disabled data-i18n="aiDemo.audioButton">Enable microphone and denoising</button><p id="audio-notice" class="notice step-notice" role="status" hidden></p></div></li>
+          <li class="step" data-step="3"><span class="step-number" aria-hidden="true">3</span><div><div class="step-heading"><h3 data-i18n="aiDemo.plugin">Start the AI conversation plugin</h3><span class="step-state"></span></div><p data-i18n="aiDemo.pluginHelp">Prepare the plugin now. It will connect after the cloud API creates the bot.</p><div class="signature">startPlugin('AIConversation', { robotId })</div><button class="btn step-action" id="plugin" type="button" disabled data-i18n="aiDemo.pluginButton">Enable AI Conversation 2.0 plugin</button><p id="plugin-notice" class="notice step-notice" role="status" hidden></p></div></li>
+          <li class="step" data-step="4"><span class="step-number" aria-hidden="true">4</span><div><div class="step-heading"><h3 data-i18n="aiDemo.create">Create the AI conversation task</h3><span class="step-state"></span></div><p data-i18n="aiDemo.createHelp">Send the request through Tencent Cloud's Node.js SDK, then connect to the bot.</p><div class="signature">CreateVoiceConversation</div><button class="btn step-action" id="create" type="button" disabled data-i18n="aiDemo.createButton">Create task and connect</button><p id="create-notice" class="notice step-notice" role="status" hidden></p></div></li>
+          <li class="step" data-step="5"><span class="step-number" aria-hidden="true">5</span><div><div class="step-heading"><h3 data-i18n="aiDemo.end">End task / leave room</h3><span class="step-state"></span></div><p data-i18n="aiDemo.endHelp">Leave the room and delete the cloud task if one was created. You can also select the delete API in the request preview and enter a TaskId.</p><div class="signature">exitRoom() · DeleteVoiceConversation</div><button id="end" class="button secondary end-button" type="button" disabled data-i18n="aiDemo.end">End task / leave room</button><p id="end-notice" class="notice step-notice" role="status" hidden></p></div></li>
+        </ol>
+        <div class="card-footer"><span id="flow-status"></span></div>
+      </div>
+    </div>
+    <div class="video-container">
+      <div id="conversation-preview" class="video-sub-container phone-card">
+        <div class="video-head card-heading"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><h2 data-i18n="aiDemo.phone">Mobile conversation</h2><span id="connection" class="pill"></span></div>
+        <div class="phone-stage">
+          <div class="handset">
+            <div class="phone-status" aria-hidden="true"><span>9:41</span><span class="earpiece"></span><svg class="icon" viewBox="0 0 25 16"><path d="M2 12V9m3 3V7m3 5V5m3 7V3m4 2h7v7h-7zm9 2v3"/></svg></div>
+            <div class="phone-main">
+              <div class="agent-presence">
+                <div id="avatar" class="avatar" data-state="waiting" aria-hidden="true"><div class="orb"></div></div>
+                <div class="agent-heading"><h3 id="agent-title" data-i18n="aiDemo.assistant">AI assistant</h3><p id="agent-status" role="status"></p></div>
+              </div>
+              <button id="preview-next-state" class="quiet" type="button" hidden data-i18n="aiDemo.previewNextState">Next AI state</button>
+              <div id="camera-panel" class="camera-panel" hidden><div id="camera-view" hidden></div><p id="vision-status"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg><span id="vision-label"></span></p></div>
+              <div id="subtitle-area" class="subtitle-area"><div id="subtitle-title" class="subtitle-title" data-i18n="aiDemo.liveCaptions">Live captions</div><div id="captions" role="log" aria-live="off" aria-labelledby="subtitle-title" tabindex="0"></div><p id="caption-empty" data-i18n="aiDemo.captionEmpty">Your conversation will appear here.</p></div>
+            </div>
+            <button id="call" class="call-button" type="button"><svg class="icon" aria-hidden="true"><use href="#hang"/></svg><span data-i18n="aiDemo.startConversation">Start conversation</span></button>
+            <div id="phone-controls" class="phone-controls" hidden>
+              <button id="captions-toggle" class="control" type="button" aria-pressed="true"><span class="control-face"><svg class="icon" aria-hidden="true"><use href="#cc"/></svg></span><span data-i18n="aiDemo.captions">Captions</span></button>
+              <button id="mic-toggle" class="control" type="button" aria-pressed="false" disabled><span class="control-face"><svg class="icon" aria-hidden="true"><use href="#mic"/><path class="strike" d="m3 3 18 18"/></svg></span><span id="mic-label"></span></button>
+              <button id="cam-toggle" class="control" type="button" aria-pressed="false" disabled><span class="control-face"><svg class="icon" aria-hidden="true"><use href="#camera"/><path class="strike" d="m3 3 18 18"/></svg></span><span id="cam-label" data-i18n="aiDemo.camera">Camera</span></button>
+              <button id="hangup" class="control hangup" type="button" disabled><span class="control-face"><svg class="icon" aria-hidden="true"><use href="#hang"/></svg></span><span data-i18n="aiDemo.hangup">Hang up</span></button>
+            </div>
+            <button id="resume" class="quiet resume" type="button" hidden data-i18n="aiDemo.resume">Play assistant audio</button>
+            <div class="home-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card result-card">
+        <div class="card-heading"><h2 data-i18n="aiDemo.taskResult">Task information</h2></div>
+        <dl class="task-result"><div><dt>TaskId</dt><dd id="task-result">—</dd></div><div><dt>RequestId</dt><dd id="request-result">—</dd></div></dl>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

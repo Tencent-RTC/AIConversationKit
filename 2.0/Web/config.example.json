@@ -1,0 +1,11 @@
+{
+  "SDK_APP_ID": 0,
+  "SDK_APP_KEY": "",
+  "CLOUD_SECRET_ID": "",
+  "CLOUD_SECRET_KEY": "",
+  "CLOUD_REGION": "ap-guangzhou",
+  "LLM_TYPE": "openai",
+  "LLM_MODEL": "",
+  "LLM_API_URL": "",
+  "LLM_API_KEY": ""
+}
